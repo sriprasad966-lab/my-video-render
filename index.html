@@ -2,7 +2,7 @@
 <html lang="te">
 <head>
   <meta charset="UTF-8" />
-  <title>My First HyperFrames Video</title>
+  <title>15-Second Vertical Reel (9:16)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@600;800&display=swap" rel="stylesheet" />
@@ -17,62 +17,186 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #0f172a;
+      background: #090d1a;
       font-family: "Noto Sans Telugu", sans-serif;
     }
     #root {
       width: 100%;
       height: 100%;
       position: relative;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #312e81 100%);
+      background: linear-gradient(165deg, #090d1a 0%, #17203f 48%, #3b1f6e 100%);
       color: #ffffff;
       text-align: center;
     }
-    .title {
+    .scene {
       position: absolute;
-      left: 80px;
-      right: 80px;
-      top: 390px;
-      height: 150px;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .badge {
+      position: absolute;
+      left: 170px;
+      right: 170px;
+      top: 520px;
+      height: 86px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 86px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(167, 139, 250, 0.65);
+      border-radius: 999px;
+      font-size: 36px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .title {
+      position: absolute;
+      left: 70px;
+      right: 70px;
+      top: 685px;
+      height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 88px;
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.25;
+      color: #ffffff;
     }
     .subtitle {
       position: absolute;
-      left: 80px;
-      right: 80px;
-      top: 575px;
-      height: 100px;
+      left: 85px;
+      right: 85px;
+      top: 1065px;
+      height: 200px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 40px;
+      font-size: 46px;
       font-weight: 600;
+      line-height: 1.4;
       color: #cbd5e1;
+    }
+    .cta-pill {
+      position: absolute;
+      left: 190px;
+      right: 190px;
+      top: 1350px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, #7c3aed 0%, #ec4899 100%);
+      border-radius: 999px;
+      font-size: 42px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .step-row {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 1040px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      font-size: 44px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+    .step-row-2 {
+      top: 1185px;
+    }
+    .step-row-3 {
+      top: 1330px;
+    }
+    .progress-bg {
+      position: absolute;
+      left: 90px;
+      right: 90px;
+      top: 1620px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #a78bfa 0%, #f472b6 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
     }
   </style>
 </head>
 <body>
-  <div id="root" data-composition-id="my-video" data-start="0" data-duration="5" data-width="1920" data-height="1080">
-    <h1 id="title" class="clip title" data-start="0" data-duration="5" data-track-index="0">
-      నమస్కారం! నా మొదటి వీడియో
-    </h1>
-    <p id="subtitle" class="clip subtitle" data-start="0" data-duration="5" data-track-index="1">
-      HyperFrames + GitHub Actions ద్వారా తయారు చేయబడింది
-    </p>
+  <div id="root" data-composition-id="reel-15s" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+
+    <!-- సీన్ 1: 0s నుండి 5s -->
+    <div id="scene1" class="clip scene" data-start="0" data-duration="5" data-track-index="0">
+      <div id="s1-badge" class="badge">🔥 టెక్ టిప్స్</div>
+      <h1 id="s1-title" class="title">మొబైల్‌లోనే<br>వీడియో ఎడిటింగ్!</h1>
+      <p id="s1-sub" class="subtitle">ల్యాప్‌టాప్ అవసరం లేకుండానే<br>ప్రో లెవల్ వీడియోలు చేయండి</p>
+    </div>
+
+    <!-- సీన్ 2: 5s నుండి 10s -->
+    <div id="scene2" class="clip scene" data-start="5" data-duration="5" data-track-index="1">
+      <div id="s2-badge" class="badge">⚡ 3 ఉచిత టూల్స్</div>
+      <h2 id="s2-title" class="title">GitHub Actions తో<br>క్లౌడ్ రెండరింగ్</h2>
+      <div id="s2-r1" class="step-row">🎬 FFmpeg — వీడియో ప్రాసెసింగ్</div>
+      <div id="s2-r2" class="step-row step-row-2">🎙️ Whisper — తెలుగు క్యాప్షన్స్</div>
+      <div id="s2-r3" class="step-row step-row-3">✨ HyperFrames — MP4 రెండరింగ్</div>
+    </div>
+
+    <!-- సీన్ 3: 10s నుండి 15s -->
+    <div id="scene3" class="clip scene" data-start="10" data-duration="5" data-track-index="2">
+      <div id="s3-badge" class="badge">🚀 రెడీ టు గో</div>
+      <h2 id="s3-title" class="title">మీ మొదటి 9:16<br>రీల్ సిద్ధంగా ఉంది!</h2>
+      <p id="s3-sub" class="subtitle">ఇలాంటి మరిన్ని AI &amp; టెక్ టిప్స్ కోసం</p>
+      <div id="s3-cta" class="cta-pill">ఇప్పుడే ఫాలో అవ్వండి</div>
+    </div>
+
+    <!-- ప్రోగ్రెస్ బార్: 0s నుండి 15s -->
+    <div id="progress" class="clip progress-bg" data-start="0" data-duration="15" data-track-index="3">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.from("#title", { scale: 0.94, duration: 0.7, ease: "power3.out" }, 0);
-    tl.from("#subtitle", { opacity: 0, y: 20, duration: 0.7, ease: "power3.out" }, 0.4);
-    tl.to(["#title", "#subtitle"], { opacity: 0, duration: 0.6, ease: "power2.in" }, 4.4);
+
+    // మొత్తం 15 సెకన్ల ప్రోగ్రెస్ బార్
+    tl.to("#progress-fill", { scaleX: 1, duration: 14.8, ease: "none" }, 0);
+
+    // సీన్ 1 (0s - 5s): టైటిల్ మొదటి ఫ్రేమ్ నుంచే కనిపిస్తుంది
+    tl.from("#s1-title", { scale: 0.92, duration: 0.7, ease: "power3.out" }, 0);
+    tl.from("#s1-badge", { opacity: 0, y: -24, duration: 0.5, ease: "power2.out" }, 0.2);
+    tl.from("#s1-sub", { opacity: 0, y: 28, duration: 0.7, ease: "power3.out" }, 0.5);
+    tl.to(["#s1-badge", "#s1-title", "#s1-sub"], { opacity: 0, y: -18, duration: 0.4, ease: "power2.in" }, 4.5);
+
+    // సీన్ 2 (5s - 10s)
+    tl.from("#s2-badge", { opacity: 0, y: -20, duration: 0.45, ease: "power2.out" }, 5.1);
+    tl.from("#s2-title", { opacity: 0, scale: 0.92, duration: 0.6, ease: "power3.out" }, 5.2);
+    tl.from("#s2-r1", { opacity: 0, x: -40, duration: 0.5, ease: "power2.out" }, 5.6);
+    tl.from("#s2-r2", { opacity: 0, x: -40, duration: 0.5, ease: "power2.out" }, 6.0);
+    tl.from("#s2-r3", { opacity: 0, x: -40, duration: 0.5, ease: "power2.out" }, 6.4);
+    tl.to(["#s2-badge", "#s2-title", "#s2-r1", "#s2-r2", "#s2-r3"], { opacity: 0, y: -18, duration: 0.4, ease: "power2.in" }, 9.5);
+
+    // సీన్ 3 (10s - 15s)
+    tl.from("#s3-badge", { opacity: 0, y: -20, duration: 0.45, ease: "power2.out" }, 10.1);
+    tl.from("#s3-title", { opacity: 0, scale: 0.92, duration: 0.6, ease: "power3.out" }, 10.2);
+    tl.from("#s3-sub", { opacity: 0, y: 24, duration: 0.5, ease: "power2.out" }, 10.6);
+    tl.from("#s3-cta", { opacity: 0, scale: 0.88, duration: 0.6, ease: "back.out(1.6)" }, 11.0);
+    tl.to(["#s3-badge", "#s3-title", "#s3-sub", "#s3-cta"], { opacity: 0, duration: 0.5, ease: "power2.in" }, 14.4);
+
     window.__timelines = window.__timelines || {};
-    window.__timelines["my-video"] = tl;
+    window.__timelines["reel-15s"] = tl;
   </script>
 </body>
 </html>
