@@ -1,0 +1,79 @@
+name: Video Render (FFmpeg + Whisper + HyperFrames)
+
+on:
+  workflow_dispatch:
+    inputs:
+      audio_file:
+        description: "Whisper కోసం ఆడియో/వీడియో ఫైల్ పేరు (ఉదా: input.mp3)"
+        required: false
+        default: "input.mp3"
+      whisper_model:
+        description: "Whisper మోడల్ (CPUలో ఫాస్ట్ కోసం tiny లేదా base)"
+        required: false
+        default: "base"
+      language:
+        description: "భాష కోడ్ (తెలుగుకు te, ఇంగ్లీష్‌కు en)"
+        required: false
+        default: "te"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version
+
+      - name: Setup Python (Whisper)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install OpenAI Whisper (CPU-only PyTorch)
+        run: |
+          pip install --upgrade pip
+          pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install openai-whisper
+
+      - name: Setup Node.js 22 (HyperFrames)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Whisper Transcription (file ఉంటే మాత్రమే)
+        run: |
+          if [ -f "${{ github.event.inputs.audio_file }}" ]; then
+            whisper "${{ github.event.inputs.audio_file }}" \
+              --model "${{ github.event.inputs.whisper_model }}" \
+              --language "${{ github.event.inputs.language }}" \
+              --output_format all \
+              --output_dir transcripts
+          else
+            echo "ఆడియో ఫైల్ లేదు, Whisper స్కిప్ చేయబడింది."
+            mkdir -p transcripts
+          fi
+
+      - name: Check HyperFrames Project & Render Video
+        run: |
+          if [ ! -f "index.html" ]; then
+            npx --yes hyperframes init
+          fi
+          npx --yes hyperframes doctor
+          npx --yes hyperframes lint
+          npx --yes hyperframes check
+          npx --yes hyperframes render --output final.mp4
+
+      - name: Upload Output Video & Transcripts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-video-and-captions
+          path: |
+            final.mp4
+            transcripts/
