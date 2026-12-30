@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       audio_file:
-        description: "Whisper కోసం ఆడియో/వీడియో ఫైల్ పేరు (ఉదా: input.mp3)"
+        description: "Whisper & ఆడియో ఫైల్ పేరు (ఉదా: input.mp3)"
         required: false
         default: "input.mp3"
       whisper_model:
@@ -70,10 +70,21 @@ jobs:
           npx --yes hyperframes check
           npx --yes hyperframes render --output final.mp4
 
+      - name: Merge Voiceover Audio with FFmpeg
+        run: |
+          if [ -f "${{ github.event.inputs.audio_file }}" ]; then
+            ffmpeg -y -i final.mp4 -i "${{ github.event.inputs.audio_file }}" \
+              -c:v copy -c:a aac -b:a 192k \
+              -map 0:v:0 -map 1:a:0 -shortest final_with_audio.mp4
+          else
+            cp final.mp4 final_with_audio.mp4
+          fi
+
       - name: Upload Output Video & Transcripts
         uses: actions/upload-artifact@v4
         with:
           name: rendered-video-and-captions
           path: |
+            final_with_audio.mp4
             final.mp4
             transcripts/
