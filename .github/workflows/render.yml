@@ -1,123 +1,25 @@
-
-name: Video Render (FFmpeg + Whisper + HyperFrames)
+name: Render Video
 
 on:
   workflow_dispatch:
-    inputs:
-      audio_file:
-        description: "MP3 audio file name"
-        required: true
-        default: "mix_3m01s (audio-joiner.com) (1).mp3"
-
-      whisper_model:
-        description: "Whisper model"
-        required: true
-        default: "base"
-        type: choice
-        options:
-          - tiny
-          - base
-          - small
-
-      language:
-        description: "Audio language"
-        required: true
-        default: "te"
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-
+    timeout-minutes: 60
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Install FFmpeg
+      - name: Install FFmpeg and Telugu font
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
-          ffmpeg -version
+          sudo apt-get install -y ffmpeg fonts-noto-core
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - name: Render
+        run: python3 render.py
+
+      - uses: actions/upload-artifact@v4
         with:
-          python-version: "3.11"
-
-      - name: Install Whisper
-        run: |
-          pip install --upgrade pip
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install openai-whisper
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Check Audio and Run Whisper
-        env:
-          AUDIO_FILE: ${{ inputs.audio_file }}
-          WHISPER_MODEL: ${{ inputs.whisper_model }}
-          LANGUAGE: ${{ inputs.language }}
-        run: |
-          mkdir -p transcripts
-
-          if [ -f "$AUDIO_FILE" ]; then
-            echo "Audio file found."
-
-            whisper "$AUDIO_FILE" \
-              --model "$WHISPER_MODEL" \
-              --language "$LANGUAGE" \
-              --output_format all \
-              --output_dir transcripts
-
-          else
-            echo "ERROR: Audio file not found: $AUDIO_FILE"
-            exit 1
-          fi
-
-      - name: Check HyperFrames Project
-        run: |
-          if [ ! -f "index.html" ]; then
-            echo "ERROR: index.html not found."
-            exit 1
-          fi
-
-          npx --yes hyperframes doctor
-          npx --yes hyperframes lint
-          npx --yes hyperframes check
-
-      - name: Render Video with HyperFrames
-        run: |
-          npx --yes hyperframes render --output final.mp4
-
-      - name: Merge Audio with Video using FFmpeg
-        env:
-          AUDIO_FILE: ${{ inputs.audio_file }}
-        run: |
-          if [ -f "final.mp4" ]; then
-            ffmpeg -y \
-              -i final.mp4 \
-              -i "$AUDIO_FILE" \
-              -map 0:v:0 \
-              -map 1:a:0 \
-              -c:v copy \
-              -c:a aac \
-              -b:a 192k \
-              -shortest \
-              final_with_audio.mp4
-          else
-            echo "ERROR: Rendered video not found."
-            exit 1
-          fi
-
-      - name: Upload Final Video and Transcripts
-        uses: actions/upload-artifact@v4
-        with:
-          name: rendered-video-and-captions
-          path: |
-            final_with_audio.mp4
-            final.mp4
-            transcripts/
-          if-no-files-found: error
+          name: final-video
+          path: final.mp4
+          
