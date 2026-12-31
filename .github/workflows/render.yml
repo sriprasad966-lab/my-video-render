@@ -7,6 +7,10 @@ on:
         description: "Whisper & ఆడియో ఫైల్ పేరు (ఉదా: input.mp3)"
         required: false
         default: "input.mp3"
+      voice_id:
+        description: "ElevenLabs Voice ID"
+        required: false
+        default: "IRHApOXLvnW57QJPQH2P"
       whisper_model:
         description: "Whisper మోడల్ (CPUలో ఫాస్ట్ కోసం tiny లేదా base)"
         required: false
